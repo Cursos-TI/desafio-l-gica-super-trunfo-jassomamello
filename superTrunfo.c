@@ -16,6 +16,8 @@ int main() {
     float area1 = 497.0;
     float PIB1 = 81.5; //a entrada foi em bilhoes pois a conversão será feita posteriormente
     int pontos1 = 20;
+    int opcao;
+    
     
     //Cálculo dos atributos da carta  
     float densidade1 = populacao1 / area1 ;
@@ -46,64 +48,92 @@ int main() {
     printf("e possui mais de %d pontos turísticos \n", pontos2);
     printf("Sua densidade populacional é de %.2f hab/km² e seu PIB per capita é de R$%.2f por ano. \n \n", densidade2, capita2);
 
-     // Comparação de Cartas:
-    // Desenvolva a lógica de comparação entre duas cartas.
-    // Utilize estruturas de decisão como if, if-else para comparar atributos como população, área, PIB, etc.
- 
-    if (populacao1 > populacao2) {
-    printf ("Cidade 1 tem maior população!\n");
-  } else {
-    printf("Cidade 2 tem maior população! \n");
-  }
-
-  if (area1 > area2) {
-    printf ("Cidade 1 tem maior área!\n");
-  } else {
-    printf("Cidade 2 tem maior área! \n");
-  }    
-
-  if (PIB1 > PIB2) {
-    printf ("Cidade 1 tem maior PIB!\n");
-  } else {
-    printf("Cidade 2 tem maior PIB! \n");
-  }
-
-   if (pontos1 > pontos2) {
-    printf ("Cidade 1 tem mais pontos turísticos!\n");
-  } else {
-    printf("Cidade 2 tem mais pontos turísticos! \n");
-  }
-
-   if (densidade1 < densidade2) {
-    printf ("Cidade 1 tem menor densidade populacional!\n");
-  } else {
-    printf("Cidade 2 tem menor densidade populacional! \n");
-  }
-
-
-    // Exibição dos Resultados:
-    // Após realizar as comparações, exiba os resultados para o usuário.
-    // Certifique-se de que o sistema mostre claramente qual carta venceu e com base em qual atributo.
-        
-   
-    char* atributo = "Densidade populacional"; //Escolha do atributo 'Densidade Populacional' por utilizar uma lógica inversa (o menor é 'melhor')
-    // utilizado o char* por se tratar de uma string constante, onde não haverá modificação, caso fosse ser modificada, utilizaria char[] atributo
-    float valor1 = densidade1;
-    float valor2 = densidade2;
     
-    // Exibição da comparação conforme requisito
-    printf("\nComparação de cartas (Atributo: %s):\n", atributo);
-    printf("Carta 1 - %s (%s): %.2f\n", cidade1, estado1, valor1);
-    printf("Carta 2 - %s (%s): %.2f\n\n", cidade2, estado2, valor2);
+    // Menu interativo
+    printf("\nEscolha o atributo para comparar:\n");
+    printf("1 - População\n");
+    printf("2 - Área\n");
+    printf("3 - PIB\n");
+    printf("4 - Pontos turísticos\n");
+    printf("5 - Densidade populacional\n");
+    printf("Opção: ");
+    scanf("%d", &opcao);
 
-    // Lógica de comparação
-    // Aqui a lógica é inversa, pois vence o menor valor
-    if (valor1 < valor2) {
-        printf("Resultado: Carta 1 (%s) venceu!\n", cidade1);
-    } else {
-        printf("Resultado: Carta 2 (%s) venceu!\n", cidade2);
+    printf("\n### RESULTADO ###\n");
+
+    switch (opcao) {
+        case 1:
+            printf("Atributo: População\n");
+            printf("%s: %lu habitantes\n", cidade1, populacao1);
+            printf("%s: %lu habitantes\n", cidade2, populacao2);
+
+            if (populacao1 > populacao2)
+                printf("Vencedora: %s\n", cidade1);
+            else if (populacao2 > populacao1)
+                printf("Vencedora: %s\n", cidade2);
+            else
+                printf("Empate!\n");
+            break;
+
+        case 2:
+            printf("Atributo: Área\n");
+            printf("%s: %.2f km²\n", cidade1, area1);
+            printf("%s: %.2f km²\n", cidade2, area2);
+
+            if (area1 > area2)
+                printf("Vencedora: %s\n", cidade1);
+            else if (area2 > area1)
+                printf("Vencedora: %s\n", cidade2);
+            else
+                printf("Empate!\n");
+            break;
+
+        case 3:
+            printf("Atributo: PIB\n");
+            printf("%s: R$ %.2f bilhões\n", cidade1, PIB1);
+            printf("%s: R$ %.2f bilhões\n", cidade2, PIB2);
+
+            if (PIB1 > PIB2)
+                printf("Vencedora: %s\n", cidade1);
+            else if (PIB2 > PIB1)
+                printf("Vencedora: %s\n", cidade2);
+            else
+                printf("Empate!\n");
+            break;
+
+        case 4:
+            printf("Atributo: Pontos turísticos\n");
+            printf("%s: %d pontos\n", cidade1, pontos1);
+            printf("%s: %d pontos\n", cidade2, pontos2);
+
+            if (pontos1 > pontos2)
+                printf("Vencedora: %s\n", cidade1);
+            else if (pontos2 > pontos1)
+                printf("Vencedora: %s\n", cidade2);
+            else
+                printf("Empate!\n");
+            break;
+
+        case 5:
+            printf("Atributo: Densidade populacional (menor vence)\n");
+            printf("%s: %.2f hab/km²\n", cidade1, densidade1);
+            printf("%s: %.2f hab/km²\n", cidade2, densidade2);
+
+            // lógica invertida e aninhada
+            if (densidade1 < densidade2) {
+                printf("Vencedora: %s\n", cidade1);
+            } else if (densidade2 < densidade1) {
+                printf("Vencedora: %s\n", cidade2);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        default:
+            printf("Opção inválida. Nenhuma comparação realizada.\n");
+            break;
     }
 
-
+    printf("\nFim do jogo.\n");
     return 0;
 }
